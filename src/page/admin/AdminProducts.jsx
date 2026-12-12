@@ -4,6 +4,7 @@ import api from "../../utils/api"
 import { getImageUrl } from "../../utils/api"
 import toast from "react-hot-toast"
 import { FaTrash, FaPlus, FaEdit } from "react-icons/fa"
+import ProductImageField, { appendImageFields, emptyImageFields, imageFieldsError, imageFieldsFromProduct } from "../../components/ProductImageField"
 import './AdminProducts.css'
 
 export default function AdminProducts() {
@@ -24,7 +25,7 @@ export default function AdminProducts() {
         brand: '',
         price: '',
         discount: '',
-        image: null
+        ...emptyImageFields()
     })
 
     useEffect(() => {
@@ -100,12 +101,13 @@ export default function AdminProducts() {
         setFormData(prev => ({ ...prev, [name]: value }))
     }
 
-    const handleImageChange = (e) => {
-        setFormData(prev => ({ ...prev, image: e.target.files[0] }))
-    }
-
     const handleSubmit = async (e) => {
         e.preventDefault()
+        const imageError = imageFieldsError(formData)
+        if (imageError) {
+            toast.error(imageError)
+            return
+        }
 
         const data = new FormData()
         data.append('name', formData.name)
@@ -115,9 +117,7 @@ export default function AdminProducts() {
         data.append('brand', formData.brand)
         data.append('price', formData.price)
         data.append('discount', formData.discount || 0)
-        if (formData.image) {
-            data.append('image', formData.image)
-        }
+        appendImageFields(data, formData)
 
         try {
             const res = await api.post('/admin/products', data, {
@@ -133,7 +133,7 @@ export default function AdminProducts() {
                 brand: '',
                 price: '',
                 discount: '',
-                image: null
+                ...emptyImageFields()
             })
             fetchProducts()
         } catch (error) {
@@ -165,13 +165,18 @@ export default function AdminProducts() {
             brand: product.brand,
             price: product.price,
             discount: product.discount || '',
-            image: null
+            ...imageFieldsFromProduct(product)
         })
         setShowAddForm(true)
     }
 
     const handleUpdate = async (e) => {
         e.preventDefault()
+        const imageError = imageFieldsError(formData)
+        if (imageError) {
+            toast.error(imageError)
+            return
+        }
 
         const data = new FormData()
         data.append('name', formData.name)
@@ -181,9 +186,7 @@ export default function AdminProducts() {
         data.append('brand', formData.brand)
         data.append('price', formData.price)
         data.append('discount', formData.discount || 0)
-        if (formData.image) {
-            data.append('image', formData.image)
-        }
+        appendImageFields(data, formData)
         data.append('_method', 'PUT')
 
         try {
@@ -201,7 +204,7 @@ export default function AdminProducts() {
                 brand: '',
                 price: '',
                 discount: '',
-                image: null
+                ...emptyImageFields()
             })
             fetchProducts()
         } catch (error) {
@@ -233,7 +236,7 @@ export default function AdminProducts() {
             brand: '',
             price: '',
             discount: '',
-            image: null
+            ...emptyImageFields()
         })
     }
 
@@ -364,15 +367,10 @@ export default function AdminProducts() {
                                 />
                             </div>
 
-                            <div className="form-group">
-                                <label>Product Image</label>
-                                <input
-                                    type="file"
-                                    name="image"
-                                    onChange={handleImageChange}
-                                    accept="image/*"
-                                />
-                            </div>
+                            <ProductImageField
+                                fields={formData}
+                                onChange={(imageFields) => setFormData(prev => ({ ...prev, ...imageFields }))}
+                            />
 
                             <div className="form-actions">
                                 <button type="submit" className="submit-btn">
@@ -401,6 +399,9 @@ export default function AdminProducts() {
                                             src={getImageUrl(product.image)}
                                             alt={product.name}
                                         />
+                                        {product.images?.length > 1 && (
+                                            <span className="photos-badge">{product.images.length} photos</span>
+                                        )}
                                     </div>
                                     <div className="product-info">
                                         <h3>{product.name}</h3>

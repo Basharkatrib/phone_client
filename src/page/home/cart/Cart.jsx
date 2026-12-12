@@ -18,7 +18,7 @@ export default function Cart() {
     const [ordersLoading, setOrdersLoading] = useState(false)
     const navigate = useNavigate()
 
-    const total = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0)
+    const total = cartItems.reduce((acc, item) => acc + item.discount * item.quantity, 0)
 
     // Fetch user orders
     useEffect(() => {
@@ -27,8 +27,9 @@ export default function Cart() {
             
             setOrdersLoading(true)
             try {
-                const res = await api.post('/myOrders')
-                setOrders(res.data.data || [])
+                const res = await api.post('/myOrders');
+                setOrders(res.data.data || []);
+                console.log(res.data.data)
             } catch (error) {
                 console.error('Error fetching orders:', error)
             } finally {
@@ -75,7 +76,7 @@ export default function Cart() {
 
                                         <div className="content">
                                             <h4>{item.name}</h4>
-                                            <p className="price_item">${item.price}</p>
+                                            <p className="price_item">${item.discount}</p>
                                             <div className="quantity_control">
                                                 <button onClick={() => decreaseQuantity(item.id)}>-</button>
                                                 <span className="quantity">{item.quantity}</span>

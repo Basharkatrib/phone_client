@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom"
-import "./productdetails.css"
+import { useParams } from "react-router-dom";
+import "./productdetails.css";
 import SlideProduct from "../../components/slideProducts/SlideProduct";
 import ProductDetailsLoading from "./ProductDetailsLoading";
 import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
@@ -10,41 +10,44 @@ import PageTransition from "../../components/PageTransition";
 import api from "../../utils/api";
 
 function ProductDetails() {
+    const { id } = useParams();
 
-    const { id } = useParams()
-
-    const [product, setProduct] = useState(null)
-    const [loading, setLoading] = useState(true)
-    const [relatedProducts, setRelatedProducts] = useState([])
-    const [loadingrelatedProducts, setLoadingRelatedProducts] = useState(true)
-
+    const [product, setProduct] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [relatedProducts, setRelatedProducts] = useState([]);
+    const [loadingRelatedProducts, setLoadingRelatedProducts] = useState(true);
 
     useEffect(() => {
-        const fetchproduct = async () => {
+        const fetchProduct = async () => {
+            setLoading(true);
             try {
                 const res = await api.get(`/product/show/${id}`);
-                const data = res.data.data
-                setProduct(data)
-                setLoading(false)
+                setProduct(res.data.data);
             } catch (error) {
-                console.log(error);
+                console.error(error);
+                setProduct(null);
+            } finally {
+                setLoading(false);
             }
-        }
-        fetchproduct()
-    }, [id])
+        };
+        fetchProduct();
+    }, [id]);
 
     useEffect(() => {
-        if (!product) return
+        if (!product) return;
         const fetchRelatedProducts = async () => {
+            setLoadingRelatedProducts(true);
             try {
-                const res = await api.get('/products');
+                const res = await api.get("/products");
                 const allProducts = res.data;
-                
-                // Filter products by category (excluding current product)
-                const related = allProducts.filter(p => 
-                    p.category?.name === product.category?.name && p.id !== product.id
+
+                // فلترة المنتجات حسب التصنيف (مع استثناء المنتج الحالي)
+                const related = allProducts.filter(
+                    (p) =>
+                        p.category?.name === product.category?.name &&
+                        p.id !== product.id
                 );
-                
+
                 setRelatedProducts(related);
             } catch (error) {
                 console.error(error);
@@ -53,9 +56,11 @@ function ProductDetails() {
             }
         };
         fetchRelatedProducts();
-    }, [product?.category, product?.id])
+    }, [product?.category?.name, product?.id]);
 
-    if (!product) return <p>Product Not Found</p>
+    if (!loading && !product) return <p>Product Not Found</p>;
+
+    const categoryName = product?.category?.name || "";
 
     return (
         <PageTransition key={id}>
@@ -70,17 +75,19 @@ function ProductDetails() {
                         </div>
                     </div>
                 )}
-                {loadingrelatedProducts ? (
+
+                {loading || loadingRelatedProducts ? (
                     <SlideProductLoading />
                 ) : (
                     <SlideProduct
-                        key={product.category}
+                        key={categoryName}
                         data={relatedProducts}
-                        title={product.category} />
+                        title={categoryName}
+                    />
                 )}
             </div>
         </PageTransition>
     );
 }
 
-export default ProductDetails
+export default ProductDetails;
