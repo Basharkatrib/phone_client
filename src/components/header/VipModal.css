@@ -1,0 +1,177 @@
+.vip-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+    padding: 16px;
+}
+
+.vip-modal-content {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px;
+    width: 100%;
+    max-width: 470px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    border-top: 5px solid #ff8500;
+}
+
+.vip-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.vip-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vip-crown-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff8500, #ffb700);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.vip-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #253237;
+}
+
+.vip-modal-header p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #7b7b7b;
+}
+
+.vip-close-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #7b7b7b;
+    transition: color 0.2s;
+}
+
+.vip-close-btn:hover {
+    color: #ff8500;
+}
+
+.vip-price-banner {
+    background: linear-gradient(135deg, #fff6eb, #ffe8cc);
+    border: 1px solid #ffd59e;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.vip-price-amount {
+    font-size: 28px;
+    font-weight: 800;
+    color: #e17501;
+}
+
+.vip-price-label {
+    font-size: 12px;
+    color: #7b7b7b;
+    font-weight: 500;
+}
+
+.vip-benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vip-benefits-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #253237;
+    background: #f9f9f9;
+    padding: 9px 12px;
+    border-radius: 8px;
+}
+
+.vip-benefits-list .benefit-icon {
+    color: #ff8500;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.vip-balance-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #f3f3f3;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.vip-balance-info strong.ok {
+    color: #1f9d55;
+}
+
+.vip-balance-info strong.low {
+    color: #e53e3e;
+}
+
+.vip-insufficient-msg {
+    color: #e53e3e;
+    font-size: 13px;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.vip-subscribe-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #ff8500, #e17501);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.vip-subscribe-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.vip-subscribe-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}

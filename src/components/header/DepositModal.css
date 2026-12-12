@@ -1,0 +1,136 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #d6d6d6;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #253237;
+    font-size: 24px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #7b7b7b;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #ff8500;
+}
+
+.deposit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #253237;
+    font-size: 14px;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 1px solid #d6d6d6;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #ff8500;
+}
+
+.quick-amounts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quick-amounts p {
+    margin: 0;
+    font-size: 14px;
+    color: #7b7b7b;
+}
+
+.quick-amount-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quick-amount-btn {
+    padding: 8px 16px;
+    background: #f3f3f3;
+    border: 1px solid #d6d6d6;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.quick-amount-btn:hover {
+    background: #ff8500;
+    color: white;
+    border-color: #ff8500;
+}
+
+.deposit-submit-btn {
+    padding: 14px;
+    background: #ff8500;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.deposit-submit-btn:hover {
+    background: #e17501;
+}
+
+.deposit-submit-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
