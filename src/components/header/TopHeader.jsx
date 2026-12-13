@@ -10,7 +10,6 @@ import { CartContext } from "../context/CartContext";
 import { AuthContext } from "../context/AuthContext";
 import { useFavorites } from "../context/FavoritesContext";
 import SearchBox from "./SearchBox";
-import DepositModal from "./DepositModal";
 import VipModal from "./VipModal";
 
 function TopHeader() {
@@ -18,7 +17,6 @@ function TopHeader() {
     const { cartItems } = useContext(CartContext)
     const { user, logout } = useContext(AuthContext)
     const { favorites } = useFavorites()
-    const [showDepositModal, setShowDepositModal] = useState(false)
     const [showVipModal, setShowVipModal] = useState(false)
 
     const getRoleLabel = () => {
@@ -72,9 +70,9 @@ function TopHeader() {
                                     <FaCrown /> VIP Plan
                                 </button>
                             )}
-                            <button onClick={() => setShowDepositModal(true)} className="deposit_btn">
+                            <Link to="/wallet" className="deposit_btn">
                                 <FaWallet /> Deposit
-                            </button>
+                            </Link>
                             <Link to="/orders" className="orders_link">My Orders</Link>
                             <button onClick={logout} className="logout_btn">Logout</button>
                         </div>
@@ -86,11 +84,6 @@ function TopHeader() {
                     )}
                 </div>
             </div>
-            {showDepositModal && (
-                <DepositModal 
-                    onClose={() => setShowDepositModal(false)} 
-                />
-            )}
             {showVipModal && (
                 <VipModal
                     onClose={() => setShowVipModal(false)}

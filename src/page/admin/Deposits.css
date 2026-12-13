@@ -1,0 +1,423 @@
+.deposits-page {
+    padding: 40px 0;
+    min-height: 100vh;
+    background-color: var(--bg_color, #f3f3f3);
+}
+
+.deposits-page .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.deposits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--main_color, #ff8500);
+}
+
+.deposits-header h1 {
+    margin: 0;
+    color: var(--color_heading, #253237);
+    font-size: 32px;
+}
+
+.deposits-header .subtitle {
+    margin: 5px 0 0;
+    color: var(--p_color, #7b7b7b);
+    font-size: 14px;
+}
+
+.refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--main_color, #ff8500);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.refresh-btn:hover {
+    background: #e17501;
+}
+
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    padding: 9px 16px;
+    border: 1px solid var(--border_color, #d6d6d6d5);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--color_heading, #253237);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.tab-btn:hover {
+    border-color: var(--main_color, #ff8500);
+    color: var(--main_color, #ff8500);
+}
+
+.tab-btn.active {
+    background: var(--main_color, #ff8500);
+    border-color: var(--main_color, #ff8500);
+    color: #fff;
+}
+
+.loading-text {
+    color: var(--p_color, #7b7b7b);
+    font-size: 15px;
+}
+
+.deposits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+}
+
+.deposit-admin-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid var(--border_color, #d6d6d6d5);
+    display: flex;
+    flex-direction: column;
+}
+
+.deposit-admin-card.status-pending {
+    border-left-color: #f6a609;
+}
+
+.deposit-admin-card.status-approved {
+    border-left-color: #43e97b;
+}
+
+.deposit-admin-card.status-rejected {
+    border-left-color: #f5576c;
+}
+
+.deposit-admin-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.deposit-admin-top h3 {
+    margin: 0;
+    color: var(--color_heading, #253237);
+    font-size: 17px;
+}
+
+.deposit-email {
+    margin: 4px 0 0;
+    color: var(--p_color, #7b7b7b);
+    font-size: 13px;
+    word-break: break-all;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-badge.pending {
+    background: rgba(246, 166, 9, 0.15);
+    color: #b8790a;
+}
+
+.status-badge.approved {
+    background: rgba(67, 233, 123, 0.15);
+    color: #1f9d55;
+}
+
+.status-badge.rejected {
+    background: rgba(245, 87, 108, 0.15);
+    color: #d63d52;
+}
+
+.deposit-admin-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border_color, #d6d6d6d5);
+}
+
+.info-row span {
+    color: var(--p_color, #7b7b7b);
+}
+
+.info-row strong {
+    color: var(--color_heading, #253237);
+    text-align: right;
+    word-break: break-word;
+}
+
+.reason-row strong {
+    color: #d63d52;
+}
+
+.deposit-admin-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.approve-btn,
+.reject-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.approve-btn {
+    background: #43e97b;
+}
+
+.approve-btn:hover:not(:disabled) {
+    background: #2fcf68;
+}
+
+.reject-btn {
+    background: #f5576c;
+}
+
+.reject-btn:hover:not(:disabled) {
+    background: #e63950;
+}
+
+.approve-btn:disabled,
+.reject-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.deposits-page .admin-access-denied {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deposits-page .access-denied-content {
+    text-align: center;
+    padding: 3rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    color: var(--color_heading, #253237);
+}
+
+.deposits-page .access-denied-content svg {
+    margin-bottom: 1.5rem;
+    color: var(--main_color, #ff8500);
+}
+
+.deposits-page .access-denied-content a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--main_color, #ff8500);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .deposits-header {
+        flex-direction: column;
+    }
+
+    .deposits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Confirm / Reject modal */
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 20, 0.55);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+    animation: confirmFade 0.18s ease;
+}
+
+.confirm-modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px 26px 24px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    animation: confirmPop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.confirm-modal-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 27px;
+    color: #fff;
+}
+
+.confirm-modal.approve .confirm-modal-icon {
+    background: linear-gradient(135deg, #43e97b, #2fcf68);
+    box-shadow: 0 8px 20px rgba(67, 233, 123, 0.4);
+}
+
+.confirm-modal.reject .confirm-modal-icon {
+    background: linear-gradient(135deg, #f5576c, #e63950);
+    box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+}
+
+.confirm-modal h3 {
+    margin: 0 0 10px;
+    color: var(--color_heading, #253237);
+    font-size: 21px;
+}
+
+.confirm-modal-text {
+    margin: 0 0 22px;
+    color: var(--p_color, #7b7b7b);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.confirm-modal-text strong {
+    color: var(--color_heading, #253237);
+    font-weight: 700;
+}
+
+.reject-reason-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border_color, #d6d6d6d5);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    margin-bottom: 20px;
+    background: #fafafa;
+}
+
+.reject-reason-input:focus {
+    outline: none;
+    border-color: var(--main_color, #ff8500);
+    background: #fff;
+}
+
+.confirm-modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-cancel-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border_color, #d6d6d6d5);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--color_heading, #253237);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s, border-color 0.25s;
+}
+
+.modal-cancel-btn:hover:not(:disabled) {
+    background: #f3f3f3;
+    border-color: #c4c4c4;
+}
+
+.modal-confirm-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.25s;
+}
+
+.modal-confirm-btn.approve {
+    background: linear-gradient(135deg, #43e97b, #2fcf68);
+}
+
+.modal-confirm-btn.reject {
+    background: linear-gradient(135deg, #f5576c, #e63950);
+}
+
+.modal-confirm-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+}
+
+.modal-confirm-btn:disabled,
+.modal-cancel-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes confirmFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes confirmPop {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}

@@ -18,6 +18,8 @@ import AdminDashboard from "./page/admin/AdminDashboard"
 import Orders from "./page/admin/Orders"
 import Categories from "./page/admin/Categories"
 import Users from "./page/admin/Users"
+import Deposits from "./page/admin/Deposits"
+import WalletPage from "./page/wallet/WalletPage"
 import PartnerVendors from "./page/home/PartnerVendors/PartnerVendors"
 import VendorDashboard from "./page/vendor/VendorDashboard"
 import VendorCategories from "./page/vendor/VendorCategories"
@@ -51,6 +53,7 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<MyOrders />} />
           <Route path="/search" element={<SearchResults />} />
+          <Route path="/wallet" element={<WalletPage />} />
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/category/:category" element={<CategoryPage />} />
           <Route path="/partner-vendors" element={<PartnerVendors />} />
@@ -66,6 +69,7 @@ function App() {
           <Route path="/admin/orders" element={<Orders />} />
           <Route path="/admin/categories" element={<Categories />} />
           <Route path="/admin/users" element={<Users />} />
+          <Route path="/admin/deposits" element={<Deposits />} />
 
           {/* مسارات المزودين الفرعيين VIP */}
           <Route path="/vendor/dashboard" element={<VendorDashboard />} />

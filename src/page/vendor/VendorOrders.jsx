@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { AuthContext } from "../../components/context/AuthContext"
 import api from "../../utils/api"
 import toast from "react-hot-toast"
-import { FaBox, FaUser, FaCalendar, FaDollarSign, FaFilter, FaSearch, FaCrown, FaArrowLeft } from "react-icons/fa"
+import { FaBox, FaUser, FaCalendar, FaDollarSign, FaFilter, FaSearch, FaCrown, FaArrowLeft, FaEdit } from "react-icons/fa"
 import VipModal from "../../components/header/VipModal"
 import '../admin/Orders.css'
 
@@ -14,6 +14,8 @@ export default function VendorOrders() {
     const [filterStatus, setFilterStatus] = useState('all')
     const [searchTerm, setSearchTerm] = useState('')
     const [showVipModal, setShowVipModal] = useState(false)
+    const [editingOrder, setEditingOrder] = useState(null)
+    const [newStatus, setNewStatus] = useState('')
 
     const isAuthorized = Boolean(user && (user.is_vip || user.isAdmin))
 
@@ -34,6 +36,18 @@ export default function VendorOrders() {
             toast.error('Failed to fetch product orders')
         } finally {
             setLoading(false)
+        }
+    }
+
+    const handleStatusUpdate = async (orderId) => {
+        try {
+            await api.put(`/vendor/orders/${orderId}`, { status: newStatus })
+            toast.success('Order status updated successfully')
+            setEditingOrder(null)
+            setNewStatus('')
+            fetchVendorOrders()
+        } catch (error) {
+            toast.error(error.response?.data?.message || 'Failed to update order status')
         }
     }
 
@@ -226,6 +240,47 @@ export default function VendorOrders() {
                                     <div className="total-price">
                                         <FaDollarSign />
                                         <span>Your Share: ${parseFloat(order.vendor_total || 0).toFixed(2)}</span>
+                                    </div>
+                                    <div className="order-actions">
+                                        {editingOrder === order.id ? (
+                                            <div className="status-edit">
+                                                <select
+                                                    value={newStatus}
+                                                    onChange={(e) => setNewStatus(e.target.value)}
+                                                    className="status-select"
+                                                >
+                                                    <option value="pending">Pending</option>
+                                                    <option value="processing">Processing</option>
+                                                    <option value="completed">Completed</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                </select>
+                                                <button
+                                                    onClick={() => handleStatusUpdate(order.id)}
+                                                    className="save-btn"
+                                                >
+                                                    Save
+                                                </button>
+                                                <button
+                                                    onClick={() => {
+                                                        setEditingOrder(null)
+                                                        setNewStatus('')
+                                                    }}
+                                                    className="cancel-btn"
+                                                >
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <button
+                                                onClick={() => {
+                                                    setEditingOrder(order.id)
+                                                    setNewStatus(order.status)
+                                                }}
+                                                className="edit-btn"
+                                            >
+                                                <FaEdit /> Update Status
+                                            </button>
+                                        )}
                                     </div>
                                 </div>
                             </div>

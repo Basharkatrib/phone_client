@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from "react"
 import { AuthContext } from "../../components/context/AuthContext"
 import { Link } from "react-router-dom"
-import { FaBox, FaUsers, FaShoppingCart, FaDollarSign, FaChartBar, FaPlus, FaList, FaCog, FaTags, FaUserShield } from "react-icons/fa"
+import { FaBox, FaUsers, FaShoppingCart, FaDollarSign, FaChartBar, FaPlus, FaList, FaCog, FaTags, FaUserShield, FaWallet } from "react-icons/fa"
 import api from "../../utils/api"
 import toast from "react-hot-toast"
 import './AdminDashboard.css'
@@ -174,6 +174,14 @@ export default function AdminDashboard() {
                                     </div>
                                     <h3>Manage Users</h3>
                                     <p>View and manage user accounts</p>
+                                </Link>
+
+                                <Link to="/admin/deposits" className="action-card">
+                                    <div className="action-icon">
+                                        <FaWallet />
+                                    </div>
+                                    <h3>Deposit Requests</h3>
+                                    <p>Review and approve Sham Cash deposits</p>
                                 </Link>
                             </div>
                         </div>
