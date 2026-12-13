@@ -18,7 +18,14 @@ export default function Cart() {
     const [ordersLoading, setOrdersLoading] = useState(false)
     const navigate = useNavigate()
 
-    const total = cartItems.reduce((acc, item) => acc + item.discount * item.quantity, 0)
+    // Use discount when it is a valid positive number, otherwise fall back to price
+    const getItemPrice = (item) => {
+        const discount = parseFloat(item.discount)
+        const price = parseFloat(item.price)
+        return !isNaN(discount) && discount > 0 ? discount : (isNaN(price) ? 0 : price)
+    }
+
+    const total = cartItems.reduce((acc, item) => acc + getItemPrice(item) * item.quantity, 0)
 
     // Fetch user orders
     useEffect(() => {
@@ -76,7 +83,7 @@ export default function Cart() {
 
                                         <div className="content">
                                             <h4>{item.name}</h4>
-                                            <p className="price_item">${item.discount}</p>
+                                            <p className="price_item">${getItemPrice(item)}</p>
                                             <div className="quantity_control">
                                                 <button onClick={() => decreaseQuantity(item.id)}>-</button>
                                                 <span className="quantity">{item.quantity}</span>
